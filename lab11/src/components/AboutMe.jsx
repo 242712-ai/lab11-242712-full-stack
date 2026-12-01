@@ -20,10 +20,9 @@ function formatName(text) {
 // Inline style object with camelCase properties
 const cardStyle = {
   backgroundColor: "#ffffff",
-  borderLeft: "6px solid #2563eb",
-  borderRadius: "10px",
-  boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
-  padding: "1.5rem",
+  borderRadius: "20px",
+  boxShadow: "0 20px 40px rgba(49, 46, 129, 0.12)",
+  padding: "2rem",
 };
 
 function AboutMe() {
@@ -31,24 +30,44 @@ function AboutMe() {
     <>
       {/* About Me section: demonstrates JSX expressions */}
       <section className={styles.about} style={cardStyle}>
-        <h2 className={styles.heading}>About Me</h2>
-        <p className={styles.greeting}>
-          {currentHour < 12 ? "Good morning" : "Good afternoon"}! Today is {today}.
-        </p>
-        <p>
-          My name is <strong>{formatName(name)}</strong>. I study{" "}
-          <strong>{department}</strong> and I am in semester <strong>{semester}</strong>.
-        </p>
-        <p>
-          I started in {startYear}, so I will graduate in <strong>{startYear + 4}</strong>.
-        </p>
-        {openToWork && <p className={styles.openToWork}>Open to work</p>}
-        <h3 className={styles.subheading}>My skills</h3>
-        <ul className={styles.skills}>
-          {skills.map((skill) => (
-            <li key={skill}>{skill}</li>
-          ))}
-        </ul>
+        <div className={styles.avatar}>{formatName(name).charAt(0)}</div>
+
+        <div className={styles.content}>
+          <p className={styles.greeting}>
+            {currentHour < 12 ? "Good morning" : "Good afternoon"}! · {today}
+          </p>
+          <h2 className={styles.heading}>About Me</h2>
+          <p className={styles.text}>
+            My name is <strong>{formatName(name)}</strong>. I study{" "}
+            <strong>{department}</strong> and I am in semester <strong>{semester}</strong>.
+          </p>
+
+          <div className={styles.facts}>
+            <div className={styles.fact}>
+              <span className={styles.factValue}>{startYear}</span>
+              <span className={styles.factLabel}>Started</span>
+            </div>
+            <div className={styles.fact}>
+              <span className={styles.factValue}>{startYear + 4}</span>
+              <span className={styles.factLabel}>Graduation</span>
+            </div>
+            <div className={styles.fact}>
+              <span className={styles.factValue}>{semester}</span>
+              <span className={styles.factLabel}>Semester</span>
+            </div>
+          </div>
+
+          {openToWork && <p className={styles.openToWork}>● Open to work</p>}
+
+          <h3 className={styles.subheading}>My skills</h3>
+          <ul className={styles.skills}>
+            {skills.map((skill) => (
+              <li key={skill} className={styles.skill}>
+                {skill}
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </>
   );

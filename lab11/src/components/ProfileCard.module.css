@@ -1,103 +1,176 @@
 .card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 1rem;
+  padding: 1.5rem;
+  border: 1px solid #eef0f6;
+  border-radius: 20px;
   background-color: #ffffff;
-  border-radius: 12px;
-  border-top: 5px solid transparent;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  padding: 1.25rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Accent strip at the top of the card */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
 }
 
 /* :hover cannot be written as an inline style. Inline styles only apply
    fixed values to one element; pseudo-classes need a real CSS rule. */
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(79, 70, 229, 0.18);
 }
 
-.available {
-  border-top-color: #16a34a;
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Available: green accent */
+.available::before {
+  background: linear-gradient(90deg, #22c55e, #16a34a);
+}
+
+.available .avatar {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+}
+
+.available .status {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+/* Not available: grey accent */
 .unavailable {
-  border-top-color: #94a3b8;
-  background-color: #f8fafc;
-  color: #64748b;
+  background-color: #fafafa;
+}
+
+.unavailable::before {
+  background-color: #9ca3af;
+}
+
+.unavailable .avatar {
+  background-color: #9ca3af;
+}
+
+.unavailable .status {
+  background-color: #f3f4f6;
+  color: #6b7280;
 }
 
 .name {
   font-size: 1.2rem;
+  color: #111827;
 }
 
 .role {
-  font-weight: 600;
-  color: #2563eb;
+  font-weight: 500;
+  color: #4f46e5;
 }
 
+.unavailable .name,
 .unavailable .role {
-  color: #64748b;
+  color: #6b7280;
 }
 
 .email {
   font-size: 0.85rem;
-  color: #64748b;
+  color: #6b7280;
+  text-decoration: none;
+}
+
+.email:hover {
+  color: #4f46e5;
+  text-decoration: underline;
 }
 
 .levelLabel {
   display: flex;
   justify-content: space-between;
-  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.levelValue {
+  font-weight: 600;
+  color: #111827;
 }
 
 .levelTrack {
   height: 8px;
   border-radius: 999px;
-  background-color: #e2e8f0;
+  background-color: #eef0f6;
   overflow: hidden;
 }
 
 .levelBar {
   height: 100%;
-  background-color: #2563eb;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
 }
 
 .unavailable .levelBar {
-  background-color: #94a3b8;
+  background: #9ca3af;
 }
 
 .extra {
-  padding: 0.5rem 0.75rem;
-  border-radius: 8px;
-  background-color: #fef9c3;
-  color: #854d0e;
+  padding: 0.6rem 0.85rem;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #fef3c7, #fde68a);
+  color: #92400e;
+  font-size: 0.9rem;
   font-weight: 600;
-}
-
-.status {
-  font-weight: 600;
-  color: #64748b;
 }
 
 .button {
   margin-top: auto;
-  padding: 0.6rem;
+  padding: 0.75rem;
   border: none;
-  border-radius: 8px;
-  background-color: #16a34a;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
   color: #ffffff;
+  font-family: inherit;
   font-size: 0.95rem;
+  font-weight: 600;
   cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .button:hover {
-  background-color: #15803d;
+  opacity: 0.92;
+  transform: scale(1.02);
 }
 
 /* :disabled is another pseudo-class that inline styles cannot express */
 .button:disabled {
-  background-color: #cbd5e1;
-  color: #64748b;
+  background: #e5e7eb;
+  color: #9ca3af;
   cursor: not-allowed;
+  transform: none;
 }

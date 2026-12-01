@@ -1,27 +1,75 @@
 .header {
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
   color: #ffffff;
   text-align: center;
-  padding: 2.5rem 1rem;
+  padding: 4.5rem 1rem 6rem;
+}
+
+/* Decorative soft circles */
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.header::before {
+  width: 320px;
+  height: 320px;
+  top: -120px;
+  left: -80px;
+}
+
+.header::after {
+  width: 240px;
+  height: 240px;
+  bottom: -110px;
+  right: -40px;
+}
+
+.inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
 }
 
 .title {
-  font-size: 2.5rem;
-  letter-spacing: 1px;
+  margin-top: 1rem;
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
 
 .subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.05rem;
   opacity: 0.85;
-  margin-top: 0.25rem;
 }
 
 /* Media query: smaller header on phone screens */
 @media (max-width: 600px) {
   .header {
-    padding: 1.5rem 1rem;
+    padding: 3rem 1rem 5rem;
   }
 
   .title {
-    font-size: 1.6rem;
+    font-size: 1.9rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
   }
 }

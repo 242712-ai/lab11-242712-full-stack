@@ -4,7 +4,10 @@ import styles from "./ProfileList.module.css";
 function ProfileList({ profiles, mentorId, onContact }) {
   return (
     <section className={styles.wrapper}>
-      <h2 className={styles.heading}>Our Developers</h2>
+      <div className={styles.headingRow}>
+        <h2 className={styles.heading}>Our Developers</h2>
+        <span className={styles.count}>{profiles.length} profiles</span>
+      </div>
       <div className={styles.grid}>
         {profiles.map((profile) => (
           <ProfileCard

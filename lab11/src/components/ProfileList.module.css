@@ -1,17 +1,33 @@
 .wrapper {
   max-width: 1100px;
-  margin: 2rem auto 0;
+  margin: 3.5rem auto 0;
   padding: 0 1rem;
 }
 
+.headingRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
 .heading {
-  color: #1e3a8a;
-  margin-bottom: 1rem;
+  font-size: 1.75rem;
+  color: #111827;
+}
+
+.count {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: #e0e7ff;
+  color: #4338ca;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 /* Several columns on wide screens, one column on a phone */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
 }

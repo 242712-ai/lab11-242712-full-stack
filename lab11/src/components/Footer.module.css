@@ -1,8 +1,15 @@
 .footer {
+  margin-top: 4rem;
+  padding: 2rem 1rem;
   text-align: center;
-  padding: 1.5rem 1rem;
-  margin-top: 2rem;
-  background-color: #1e293b;
-  color: #cbd5e1;
+  background-color: #111827;
+  color: #9ca3af;
   font-size: 0.9rem;
+}
+
+.brand {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
 }
