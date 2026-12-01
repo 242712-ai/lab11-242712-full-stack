@@ -1,0 +1,35 @@
+.about {
+  max-width: 1100px;
+  margin: 2rem auto 0;
+  width: calc(100% - 2rem);
+}
+
+.heading {
+  color: #1e3a8a;
+  margin-bottom: 0.5rem;
+}
+
+.greeting {
+  font-style: italic;
+  color: #475569;
+  margin-bottom: 0.5rem;
+}
+
+.openToWork {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background-color: #dcfce7;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.subheading {
+  margin-top: 1rem;
+  font-size: 1rem;
+}
+
+.skills {
+  padding-left: 1.25rem;
+}

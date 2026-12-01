@@ -1,0 +1,11 @@
+.list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.empty {
+  font-style: italic;
+  color: #94a3b8;
+}

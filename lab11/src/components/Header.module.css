@@ -1,0 +1,27 @@
+.header {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #ffffff;
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.title {
+  font-size: 2.5rem;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  opacity: 0.85;
+  margin-top: 0.25rem;
+}
+
+/* Media query: smaller header on phone screens */
+@media (max-width: 600px) {
+  .header {
+    padding: 1.5rem 1rem;
+  }
+
+  .title {
+    font-size: 1.6rem;
+  }
+}

@@ -1,0 +1,103 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border-top: 5px solid transparent;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  padding: 1.25rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* :hover cannot be written as an inline style. Inline styles only apply
+   fixed values to one element; pseudo-classes need a real CSS rule. */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.15);
+}
+
+.available {
+  border-top-color: #16a34a;
+}
+
+.unavailable {
+  border-top-color: #94a3b8;
+  background-color: #f8fafc;
+  color: #64748b;
+}
+
+.name {
+  font-size: 1.2rem;
+}
+
+.role {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.unavailable .role {
+  color: #64748b;
+}
+
+.email {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.levelLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.levelTrack {
+  height: 8px;
+  border-radius: 999px;
+  background-color: #e2e8f0;
+  overflow: hidden;
+}
+
+.levelBar {
+  height: 100%;
+  background-color: #2563eb;
+}
+
+.unavailable .levelBar {
+  background-color: #94a3b8;
+}
+
+.extra {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background-color: #fef9c3;
+  color: #854d0e;
+  font-weight: 600;
+}
+
+.status {
+  font-weight: 600;
+  color: #64748b;
+}
+
+.button {
+  margin-top: auto;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 8px;
+  background-color: #16a34a;
+  color: #ffffff;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #15803d;
+}
+
+/* :disabled is another pseudo-class that inline styles cannot express */
+.button:disabled {
+  background-color: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+}
